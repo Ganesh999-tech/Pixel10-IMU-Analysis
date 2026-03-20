@@ -1,0 +1,40 @@
+Pixel 10 IMU Spectral Analysis
+
+This project processes raw accelerometer data from a Google Pixel 10 to analyze human movement in the frequency domain. By converting time-series "jerks" into a frequency spectrum, we can identify the primary cadence (steps per second) of a walking person.
+📁 Project Structure
+
+    /src: Contains process_imu_data.m (The main MATLAB script).
+
+    /data: Stores the .mat sensor logs for 'walking' and 'idle' states.
+
+    /results: Automatically stores the generated .png spectral plots.
+
+🛠️ The Analysis Pipeline
+
+The script follows a standard Digital Signal Processing (DSP) workflow:
+
+    Magnitude Fusion: Combines X, Y, and Z axes into a single vector (x2+y2+z2​) to make the analysis independent of phone orientation.
+
+    Zero-Centering: Subtracts the mean (gravity) to focus on the dynamic movement.
+
+    Hann Windowing: Tapers the start and end of the data to zero. This "stiches" the signal edges smoothly to prevent Spectral Leakage (fake noise) in the FFT.
+
+    Fast Fourier Transform (FFT): Converts the time signal into complex numbers based on Euler's Formula (eix).
+
+    Single-Sided Spectrum: Uses only the first half of the data (1:L/2) to remove the mathematical "mirror image" and focus on real-world frequencies.
+
+🚀 How to Run
+
+    Open MATLAB in the project root folder.
+
+    Navigate to the src/ folder.
+
+    Run process_imu_data.m.
+
+    Check the results/ folder for the output graphs.
+
+📈 Expected Results
+
+    Walking: A dominant peak should appear between 1.8 Hz and 2.2 Hz, representing the step frequency.
+
+    Idle: The spectrum should remain near zero, showing only the sensor's baseline noise floor.
